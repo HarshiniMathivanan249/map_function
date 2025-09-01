@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Product Discounts</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      max-width: 500px;
+      margin: 20px auto;
+    }
+
+    li {
+      background: #fff;
+      margin: 10px 0;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .product-name {
+      font-weight: bold;
+      color: #444;
+    }
+
+    .original {
+      text-decoration: line-through;
+      color: #888;
+      margin-right: 10px;
+    }
+
+    .discounted {
+      color: #2ecc71;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h2>Products with Discounts</h2>
+  <ul id="product-list"></ul>
+
+  <script>
+    var products = [
+      { name: "Laptop", price: 60000 },
+      { name: "Headphones", price: 3000 },
+      { name: "Keyboard", price: 1500 },
+      { name: "Smartphone", price: 25000 }
+    ];
+
+    var discountedProducts = products.map(function(product) {
+      var discountPrice = product.price * 0.9;
+      return {
+        name: product.name,
+        original: product.price,
+        discounted: discountPrice
+      };
+    });
+
+    var list = document.getElementById("product-list");
+
+    discountedProducts.forEach(function(item) {
+      var li = document.createElement("li");
+      li.innerHTML =
+        '<span class="product-name">' + item.name + '</span>' +
+        '<span>' +
+          '<span class="original">₹' + item.original + '</span>' +
+          '<span class="discounted">₹' + item.discounted.toFixed(2) + '</span>' +
+        '</span>';
+      list.appendChild(li);
+    });
+  </script>
+</body>
+</html>
